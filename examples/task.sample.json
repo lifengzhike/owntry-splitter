@@ -1,0 +1,35 @@
+{
+  "url": "https://docs.qq.com/form/page/example",
+  "submitMode": "never",
+  "privacyConsent": {
+    "wechat": true,
+    "phone": true,
+    "identityNumber": false
+  },
+  "profile": {
+    "nickname": "小心我泡芙尼",
+    "xhsId": "42789003064",
+    "homepageUrl": "https://xhslink.com/m/8jbexaP3CMI",
+    "followers": 30000,
+    "likesAndCollects": 182000,
+    "accountType": "美食探店",
+    "region": "北京",
+    "gender": "女",
+    "wechat": "xinghuisan1203",
+    "phone": "19310054630",
+    "acceptsMaterialAuthorization": true,
+    "acceptsIdForSettlement": false,
+    "graphicQuote": 200,
+    "videoQuote": null,
+    "acceptsUnreportedPost": true,
+    "acceptsJulyVisit": true
+  },
+  "fields": [
+    { "label": "小红书昵称", "type": "text", "required": true },
+    { "label": "小红书ID", "type": "text", "required": true },
+    { "label": "主页链接 去除链接内的文字", "type": "text", "required": true },
+    { "label": "粉丝数 要求：1000以上", "type": "text", "required": true },
+    { "label": "联系微信", "type": "text", "required": true },
+    { "label": "探店图文（不报备） 预算：200-400", "type": "text", "required": true }
+  ]
+}

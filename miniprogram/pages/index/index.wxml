@@ -1,0 +1,87 @@
+<view class="page">
+  <view class="header">
+    <text class="title">达人填表助手</text>
+    <text class="subtitle">连接本地 Agent，默认只填写不提交</text>
+  </view>
+
+  <view class="section">
+    <text class="section-title">Agent 服务</text>
+    <input class="input" value="{{agentBaseUrl}}" data-key="agentBaseUrl" bindinput="onInput" placeholder="https://api.example.com" />
+    <input class="input" password value="{{agentToken}}" data-key="agentToken" bindinput="onInput" placeholder="Agent Token（云端必填，本地可留空）" />
+  </view>
+
+  <view class="section">
+    <text class="section-title">表单链接</text>
+    <textarea class="textarea" value="{{formUrl}}" data-key="formUrl" bindinput="onInput" placeholder="粘贴腾讯文档或金山文档收集表链接" />
+  </view>
+
+  <view class="section">
+    <text class="section-title">字段文本</text>
+    <textarea class="textarea tall" value="{{fieldsText}}" data-key="fieldsText" bindinput="onInput" placeholder="可选：把表单题目逐行粘贴到这里，用于先生成填写计划" />
+  </view>
+
+  <view class="section">
+    <text class="section-title">达人资料</text>
+    <input class="input" value="{{profile.nickname}}" data-profile-key="nickname" bindinput="onProfileInput" placeholder="小红书昵称" />
+    <input class="input" value="{{profile.xhsId}}" data-profile-key="xhsId" bindinput="onProfileInput" placeholder="小红书ID" />
+    <input class="input" value="{{profile.homepageUrl}}" data-profile-key="homepageUrl" bindinput="onProfileInput" placeholder="小红书主页链接" />
+    <input class="input" type="number" value="{{profile.followers}}" data-profile-key="followers" bindinput="onProfileInput" placeholder="粉丝数" />
+    <input class="input" type="number" value="{{profile.likesAndCollects}}" data-profile-key="likesAndCollects" bindinput="onProfileInput" placeholder="赞藏数" />
+    <input class="input" value="{{profile.accountType}}" data-profile-key="accountType" bindinput="onProfileInput" placeholder="账号类型，如美食探店" />
+    <input class="input" value="{{profile.region}}" data-profile-key="region" bindinput="onProfileInput" placeholder="账号地区，如北京" />
+    <input class="input" value="{{profile.wechat}}" data-profile-key="wechat" bindinput="onProfileInput" placeholder="微信" />
+    <input class="input" type="number" value="{{profile.phone}}" data-profile-key="phone" bindinput="onProfileInput" placeholder="电话" />
+    <input class="input" value="{{profile.identityNumber}}" data-profile-key="identityNumber" bindinput="onProfileInput" placeholder="身份证号（仅授权结算时填写）" />
+    <input class="input" type="number" value="{{profile.graphicQuote}}" data-profile-key="graphicQuote" bindinput="onProfileInput" placeholder="探店图文报价" />
+  </view>
+
+  <view class="section">
+    <text class="section-title">隐私与规则</text>
+    <label class="switch-row">
+      <text>授权填写微信</text>
+      <switch checked="{{privacyConsent.wechat}}" data-key="wechat" bindchange="onPrivacyChange" />
+    </label>
+    <label class="switch-row">
+      <text>授权填写电话</text>
+      <switch checked="{{privacyConsent.phone}}" data-key="phone" bindchange="onPrivacyChange" />
+    </label>
+    <label class="switch-row">
+      <text>授权填写身份证号</text>
+      <switch checked="{{privacyConsent.identityNumber}}" data-key="identityNumber" bindchange="onPrivacyChange" />
+    </label>
+    <label class="switch-row">
+      <text>身份证用于本次结算</text>
+      <switch checked="{{profile.acceptsIdForSettlement}}" data-profile-key="acceptsIdForSettlement" bindchange="onProfileSwitch" />
+    </label>
+    <label class="switch-row">
+      <text>接受素材授权</text>
+      <switch checked="{{profile.acceptsMaterialAuthorization}}" data-profile-key="acceptsMaterialAuthorization" bindchange="onProfileSwitch" />
+    </label>
+    <label class="switch-row">
+      <text>接受非报备发布</text>
+      <switch checked="{{profile.acceptsUnreportedPost}}" data-profile-key="acceptsUnreportedPost" bindchange="onProfileSwitch" />
+    </label>
+  </view>
+
+  <view class="actions">
+    <button class="secondary" loading="{{loading}}" bindtap="onDryRun">生成计划</button>
+    <button class="primary" loading="{{loading}}" bindtap="onRun">启动填写</button>
+    <button class="danger-button" loading="{{loading}}" bindtap="onSubmitConfirmed">确认提交</button>
+  </view>
+
+  <view class="section" wx:if="{{report}}">
+    <text class="section-title">执行结果</text>
+    <view class="report-row"><text>页面状态：</text><text>{{report.pageStatus}}</text></view>
+    <view class="report-row"><text>平台：</text><text>{{report.platformName}}</text></view>
+    <view class="report-row"><text>是否提交：</text><text>{{report.submitted ? '是' : '否'}}</text></view>
+    <view class="report-block">
+      <text class="report-heading">已填写字段</text>
+      <text wx:for="{{report.plan.actions}}" wx:key="fieldLabel" class="report-line">{{item.fieldLabel}}：{{item.value}}</text>
+    </view>
+    <view class="report-block" wx:if="{{report.plan.blocked.length}}">
+      <text class="report-heading danger">需要确认</text>
+      <text wx:for="{{report.plan.blocked}}" wx:key="fieldLabel" class="report-line">{{item.fieldLabel}}：{{item.reason}}</text>
+    </view>
+    <text class="next-step">{{report.nextStep}}</text>
+  </view>
+</view>

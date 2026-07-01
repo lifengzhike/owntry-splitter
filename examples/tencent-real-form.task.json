@@ -1,0 +1,27 @@
+{
+  "url": "https://docs.qq.com/form/page/DYVFGdE5ES0VUZGhX#/fill",
+  "submitMode": "never",
+  "privacyConsent": {
+    "wechat": true,
+    "phone": true,
+    "identityNumber": false
+  },
+  "profile": {
+    "nickname": "小心我泡芙尼",
+    "xhsId": "42789003064",
+    "homepageUrl": "https://xhslink.com/m/8jbexaP3CMI",
+    "followers": 30000,
+    "likesAndCollects": 182000,
+    "accountType": "美食探店",
+    "region": "北京",
+    "gender": "女",
+    "wechat": "xinghuisan1203",
+    "phone": "19310054630",
+    "acceptsMaterialAuthorization": true,
+    "acceptsIdForSettlement": false,
+    "graphicQuote": 200,
+    "videoQuote": null,
+    "acceptsUnreportedPost": true,
+    "acceptsJulyVisit": true
+  }
+}
